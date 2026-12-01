@@ -1,50 +1,50 @@
 # Module 02 quiz — The maths toolkit
 
 ### Q1. When is `A => B` false?
-- A. Whenever A is false
+- A. Only when A is true and B is false
 - B. Whenever B is false
-- C. Only when A is true and B is false
+- C. Whenever A is false
 - D. Only when A and B are both false
 
 <details><summary>Answer</summary>
 
-**C** - That is the single falsifying case. If A is false the implication is true regardless of B.
+**A** - That is the single falsifying case. If A is false the implication is true regardless of B.
 
 </details>
 
 ### Q2. What is `\A x \in {} : x > 5`?
-- A. TRUE
+- A. It depends on x
 - B. FALSE
 - C. An error, because the set is empty
-- D. It depends on x
+- D. TRUE
 
 <details><summary>Answer</summary>
 
-**A** - A universal statement over the empty set is vacuously true: there is no element that could contradict it.
+**D** - A universal statement over the empty set is vacuously true: there is no element that could contradict it.
 
 </details>
 
 ### Q3. What is `{x * 2 : x \in {1, 2, 3}} \cap {x \in 1..6 : x > 3}`?
 - A. `{2, 4, 6}`
-- B. `{4, 6}`
-- C. `{4, 5, 6}`
+- B. `{4, 5, 6}`
+- C. `{4, 6}`
 - D. `{}`
 
 <details><summary>Answer</summary>
 
-**B** - The first set is {2, 4, 6} (a map), the second is {4, 5, 6} (a filter); their intersection is {4, 6}.
+**C** - The first set is {2, 4, 6} (a map), the second is {4, 5, 6} (a filter); their intersection is {4, 6}.
 
 </details>
 
 ### Q4. Which statement about `CHOOSE x \in S : P(x)` is correct?
 - A. It picks a random element each time it is evaluated
 - B. It makes TLC explore one behaviour per matching element
-- C. It denotes one fixed, but unspecified, element satisfying P
-- D. It returns the set of all elements satisfying P
+- C. It returns the set of all elements satisfying P
+- D. It denotes one fixed, but unspecified, element satisfying P
 
 <details><summary>Answer</summary>
 
-**C** - CHOOSE is deterministic. To let TLC explore every possibility, use `\E` in an action.
+**D** - CHOOSE is deterministic. To let TLC explore every possibility, use `\E` in an action.
 
 </details>
 
@@ -61,14 +61,14 @@
 </details>
 
 ### Q6. How many elements does `SUBSET {1, 2, 3}` have?
-- A. 3
+- A. 8
 - B. 6
-- C. 8
+- C. 3
 - D. 9
 
 <details><summary>Answer</summary>
 
-**C** - A set with n elements has 2^n subsets, including the empty set and itself: 2^3 = 8.
+**A** - A set with n elements has 2^n subsets, including the empty set and itself: 2^3 = 8.
 
 </details>
 

@@ -1,0 +1,27 @@
+# Capstone reference, the claim we would LIKE to make and cannot.
+#
+# Same policy as inbox_assistant.trellis. The first assertion says "private
+# data never leaves once untrusted content has been read". It fails: the
+# human may approve the send. Approval moves the decision to a person; it
+# does not make the decision right.
+# EXPECT: fail 1
+
+agent InboxAssistantWishful
+
+tool read_inbox      private untrusted
+tool search_web      untrusted
+tool draft_reply
+tool send_email      external idempotent
+tool delete_email    destructive idempotent
+tool add_to_calendar idempotent
+
+limit steps 6
+limit retries 1
+limit calls send_email 2
+
+rule approve @external
+rule approve @destructive
+
+assert never @external when tainted and private
+assert approved @external
+assert terminates

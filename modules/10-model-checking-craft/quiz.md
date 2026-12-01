@@ -2,37 +2,37 @@
 
 ### Q1. What is a "witness" check?
 - A. An invariant you expect to hold in all states
-- B. A deliberately false "never" claim, checked so that TLC's counterexample demonstrates a state is reachable
-- C. A proof written by hand
+- B. A proof written by hand
+- C. A deliberately false "never" claim, checked so that TLC's counterexample demonstrates a state is reachable
 - D. A second model checker run for comparison
 
 <details><summary>Answer</summary>
 
-**B** - Asserting that something cannot happen and seeing TLC refute it proves it can. If TLC does not refute it, your model cannot do the thing at all.
+**C** - Asserting that something cannot happen and seeing TLC refute it proves it can. If TLC does not refute it, your model cannot do the thing at all.
 
 </details>
 
 ### Q2. An invariant `status = "complete" => owner = None` passes, but the spec only ever sets status to "done". The invariant is...
-- A. correct and useful
-- B. vacuously true, and would pass for any spec
+- A. vacuously true, and would pass for any spec
+- B. correct and useful
 - C. a liveness property
 - D. a type error TLC should have caught
 
 <details><summary>Answer</summary>
 
-**B** - The antecedent is never true. TLA+ is untyped and strings are plain values, so nothing flags the mismatch.
+**A** - The antecedent is never true. TLA+ is untyped and strings are plain values, so nothing flags the mismatch.
 
 </details>
 
 ### Q3. Adding one more server multiplies the number of states by 19. This is called...
 - A. Stuttering
-- B. State explosion
+- B. Refinement
 - C. Symmetry
-- D. Refinement
+- D. State explosion
 
 <details><summary>Answer</summary>
 
-**B** - State counts grow multiplicatively with each added component, which is the central practical limit of explicit-state model checking.
+**D** - State counts grow multiplicatively with each added component, which is the central practical limit of explicit-state model checking.
 
 </details>
 
@@ -51,24 +51,24 @@
 ### Q5. What does `CONSTRAINT AttemptsBounded` do?
 - A. Adds a guard to every action
 - B. Reports an error when the constraint is violated
-- C. Makes TLC stop exploring beyond states that violate the constraint
-- D. Removes the variable from the state
+- C. Removes the variable from the state
+- D. Makes TLC stop exploring beyond states that violate the constraint
 
 <details><summary>Answer</summary>
 
-**C** - It bounds the search, not the spec. No error is reported; states beyond the bound are simply not expanded.
+**D** - It bounds the search, not the spec. No error is reported; states beyond the bound are simply not expanded.
 
 </details>
 
 ### Q6. TLC's simulation mode runs 100,000 random behaviours and finds no violation. What can you conclude?
-- A. The property holds for the model
+- A. No violation was found among the sampled behaviours; others are untested
 - B. The property holds for all sizes
-- C. No violation was found among the sampled behaviours; others are untested
+- C. The property holds for the model
 - D. The spec has no reachable states
 
 <details><summary>Answer</summary>
 
-**C** - Simulation is sampling. It is good at finding bugs and cannot establish their absence.
+**A** - Simulation is sampling. It is good at finding bugs and cannot establish their absence.
 
 </details>
 
@@ -86,13 +86,13 @@
 
 ### Q8. After removing an action from Next by mistake, which signal is most likely to alert you?
 - A. A violated invariant
-- B. A syntax error
-- C. A suspiciously small state count, or a witness that is no longer violated
+- B. A suspiciously small state count, or a witness that is no longer violated
+- C. A syntax error
 - D. A deadlock in every case
 
 <details><summary>Answer</summary>
 
-**C** - Fewer behaviours cannot break safety. The evidence is indirect: fewer states than expected, shallower depth, unreachable witnesses.
+**B** - Fewer behaviours cannot break safety. The evidence is indirect: fewer states than expected, shallower depth, unreachable witnesses.
 
 </details>
 

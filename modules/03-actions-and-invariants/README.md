@@ -112,6 +112,9 @@ State 6: <FillBig ...>      big = 5, small = 2
 State 7: <BigToSmall ...>   big = 4, small = 3
 ```
 
+(From here on, lessons show traces in this abbreviated form. TLC prints each
+state in full, with the line number of the action that produced it.)
+
 The "error" is the solution, and because TLC searches breadth-first it is a
 shortest one. You will use this technique constantly, under the name
 **witness**: to show that something *can* happen, assert that it cannot.

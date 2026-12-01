@@ -80,7 +80,7 @@ def main() -> int:
         jobs.append((model.label, check_model, model))
     for quiz in sorted(REPO_ROOT.glob("modules/*/quiz.md")) + sorted(REPO_ROOT.glob("exams/*.md")):
         jobs.append((quiz.relative_to(REPO_ROOT).as_posix(), check_quiz, quiz))
-    for source in sorted(REPO_ROOT.glob("trellis/examples/*.trellis")) + sorted(REPO_ROOT.glob("capstone/**/*.trellis")):
+    for source in sorted(REPO_ROOT.glob("trellis/examples/*.trellis")) + sorted(REPO_ROOT.glob("modules/**/*.trellis")):
         jobs.append((source.relative_to(REPO_ROOT).as_posix(), check_trellis, source))
 
     if args.filters:

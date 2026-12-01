@@ -15,7 +15,7 @@ passes, exactly as the lesson says.
 
 | | |
 |---|---|
-| **17 modules** | Each has an overview, a lesson with checkpoints, runnable specs, homework and a quiz |
+| **17 modules** | An overview, a lesson with checkpoints, runnable specs, homework and a quiz for each; the last is a capstone project |
 | **Homework with solutions** | Starter specs that fail, and worked solutions that TLC accepts |
 | **Quizzes** | Read them on GitHub (answers are folded away) or take them in the terminal |
 | **A final exam** | 30 questions across the whole course |
@@ -31,7 +31,9 @@ TLA+ tools, `uv`) and to run every command. Scripts are Python run by `uv`, so
 the same commands work on macOS and Linux, and are written to work on Windows
 too (not yet tested there).
 
-1. Install mise: <https://mise.jdx.dev/getting-started.html>
+1. Install mise: <https://mise.jdx.dev/getting-started.html>. Use a recent
+   version — the TLA+ tools are fetched with mise's `http` backend, so if
+   `mise install` does not recognise it, run `mise self-update`.
 2. In this directory:
 
    ```sh
@@ -56,8 +58,8 @@ marketplace for syntax highlighting and a built-in way to run TLC.
 
 ## The path
 
-Plan on roughly 45–60 hours in total. Do the modules in order; each one uses
-ideas from the ones before it.
+Plan on roughly 60 hours for modules 00–15, plus 10–15 for the capstone. Do
+the modules in order; each one uses ideas from the ones before it.
 
 ### Part 0 — Orientation
 
@@ -108,6 +110,10 @@ modules/NN-name/
   quiz.md          multiple-choice check; aim for 80% before moving on
   solutions/       worked homework solutions (try first, then look)
 ```
+
+(Module 00 has no solutions — its homework is setup and reflection — and
+module 16, the capstone, has a brief, a rubric and reference material
+instead of a quiz.)
 
 Three habits make the course work:
 

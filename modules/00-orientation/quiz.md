@@ -15,14 +15,14 @@ Take it in the terminal with `mise run quiz 00`, or read on.
 </details>
 
 ### Q2. A TLA+ specification is best described as...
-- A. A program in a low-level language
+- A. A mathematical description of what a system is allowed to do
 - B. A set of unit tests
-- C. A mathematical description of what a system is allowed to do
+- C. A program in a low-level language
 - D. A configuration file for a database
 
 <details><summary>Answer</summary>
 
-**C** - A spec is a formula describing the allowed behaviours of a design. It is not executed like a program.
+**A** - A spec is a formula describing the allowed behaviours of a design. It is not executed like a program.
 
 </details>
 
@@ -40,25 +40,25 @@ Take it in the terminal with `mise run quiz 00`, or read on.
 
 ### Q4. TLC reports no errors for your design with 3 servers. Which statement is accurate?
 - A. The design is proven correct for any number of servers
-- B. The 3-server instance has been exhaustively checked; larger instances have not
+- B. Nothing useful has been learned
 - C. The implementation in code is bug-free
-- D. Nothing useful has been learned
+- D. The 3-server instance has been exhaustively checked; larger instances have not
 
 <details><summary>Answer</summary>
 
-**B** - TLC checks the finite model you give it. Small models find most design bugs, which is valuable, but that is evidence and not proof for larger sizes - and it says nothing about the code.
+**D** - TLC checks the finite model you give it. Small models find most design bugs, which is valuable, but that is evidence and not proof for larger sizes - and it says nothing about the code.
 
 </details>
 
 ### Q5. In this course, "formal verification for LLM systems" means...
-- A. Proving that a model's answers are factually correct
+- A. Verifying the system around the model while assuming the model may output anything
 - B. Proving properties of the neural network's weights
-- C. Verifying the system around the model while assuming the model may output anything
+- C. Proving that a model's answers are factually correct
 - D. Asking one LLM to grade another
 
 <details><summary>Answer</summary>
 
-**C** - The model is treated as an unconstrained component; the loop, permissions, approvals and retries around it are what get verified.
+**A** - The model is treated as an unconstrained component; the loop, permissions, approvals and retries around it are what get verified.
 
 </details>
 

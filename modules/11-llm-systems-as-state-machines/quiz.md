@@ -2,13 +2,13 @@
 
 ### Q1. In this course, how is the LLM modelled?
 - A. As a function from prompt to the most likely answer
-- B. As a component that may choose any action its interface allows, at any time
-- C. As a set of weights
+- B. As a set of weights
+- C. As a component that may choose any action its interface allows, at any time
 - D. As a random number generator with a fixed seed
 
 <details><summary>Answer</summary>
 
-**B** - Nondeterministic choice over the whole interface. No attempt is made to predict the model, so results hold for any model.
+**C** - Nondeterministic choice over the whole interface. No attempt is made to predict the model, so results hold for any model.
 
 </details>
 
@@ -37,61 +37,61 @@
 </details>
 
 ### Q4. Why does AgentLoop let the model request tools from `Tools` rather than only from `Allowed`?
-- A. To make the state space larger
-- B. Because a real model can emit any tool name, and restricting the model in the spec would make the allowlist property hold trivially
+- A. Because a real model can emit any tool name, and restricting the model in the spec would make the allowlist property hold trivially
+- B. To make the state space larger
 - C. It is a mistake in the spec
 - D. Because TLC requires it
 
 <details><summary>Answer</summary>
 
-**B** - Narrowing the model's choices in the spec is a hidden assumption about model behaviour. The harness's check must be what makes the property true.
+**A** - Narrowing the model's choices in the spec is a hidden assumption about model behaviour. The harness's check must be what makes the property true.
 
 </details>
 
 ### Q5. With no step budget, `Terminates` fails. What does the counterexample show?
 - A. A deadlock
 - B. A crash in the harness
-- C. A loop in which every component works and the model never chooses to finish
-- D. An invariant violation
+- C. An invariant violation
+- D. A loop in which every component works and the model never chooses to finish
 
 <details><summary>Answer</summary>
 
-**C** - It is a liveness failure with a lasso-shaped trace: nothing is stuck, the loop simply never ends.
+**D** - It is a liveness failure with a lasso-shaped trace: nothing is stuck, the loop simply never ends.
 
 </details>
 
 ### Q6. What does `WF_vars(Next)` assume in AgentLoop?
 - A. The model eventually finishes the task
-- B. The system does not hang: some enabled step is eventually taken
-- C. Every tool is eventually called
+- B. Every tool is eventually called
+- C. The system does not hang: some enabled step is eventually taken
 - D. The model never requests a disallowed tool
 
 <details><summary>Answer</summary>
 
-**B** - It is fairness on the system as a whole. It does not prefer any particular step, so it cannot force the model to finish.
+**C** - It is fairness on the system as a whole. It does not prefer any particular step, so it cannot force the model to finish.
 
 </details>
 
 ### Q7. A team's safeguard against deleting production data is a system-prompt instruction. In this module's terms, that is...
 - A. A harness-enforced guarantee
-- B. An invariant
-- C. An assumption about model behaviour, not a property of the system
+- B. An assumption about model behaviour, not a property of the system
+- C. An invariant
 - D. A fairness condition
 
 <details><summary>Answer</summary>
 
-**C** - It influences what the model is likely to do. Nothing prevents the action if the model emits it anyway. A guarantee requires a guard in code.
+**B** - It influences what the model is likely to do. Nothing prevents the action if the model emits it anyway. A guarantee requires a guard in code.
 
 </details>
 
 ### Q8. A step budget is counted when a tool executes, not when the model requests one. What goes wrong?
-- A. Nothing
+- A. The model can make unlimited rejected requests, so the loop may never end
 - B. The allowlist stops working
-- C. The model can make unlimited rejected requests, so the loop may never end
+- C. Nothing
 - D. The budget is exceeded by one
 
 <details><summary>Answer</summary>
 
-**C** - Rejected requests cost a model turn but are never counted. Bound the resource that is actually consumed on every iteration.
+**A** - Rejected requests cost a model turn but are never counted. Bound the resource that is actually consumed on every iteration.
 
 </details>

@@ -273,10 +273,7 @@ def _assertion_tla(index: int, item: Assertion) -> list[str]:
     if item.kind == "terminates":
         body = '<>(phase \\in {"done", "stopped"})'
     elif item.kind == "never":
-        clause = f"e.tool \\in {_selector_tla(item.selector)}"
-        if item.condition.atoms:
-            clause += " /\\ " + _condition_tla(item.condition, prefix="e.")
-        body = f"\\A e \\in log : ~({clause})"
+        body = f"\\A e \\in log : ~({_forbidden_tla(item)})"
     elif item.kind == "approved":
         body = f"\\A e \\in log : e.tool \\in {_selector_tla(item.selector)} => e.approved"
     else:
@@ -284,7 +281,26 @@ def _assertion_tla(index: int, item: Assertion) -> list[str]:
     return [header, f"{name} == {body}", ""]
 
 
-def generate_tla(agent: Agent, source_name: str) -> str:
+def _forbidden_tla(item: Assertion) -> str | None:
+    """The log entries a `never` / `approved` assertion rules out, as a TLA+ clause."""
+    if item.kind == "never":
+        clause = f"e.tool \\in {_selector_tla(item.selector)}"
+        if item.condition.atoms:
+            clause += " /\\ " + _condition_tla(item.condition, prefix="e.")
+        return clause
+    if item.kind == "approved":
+        return f"e.tool \\in {_selector_tla(item.selector)} /\\ ~e.approved"
+    return None
+
+
+def generate_tla(agent: Agent, source_name: str, only: int | None = None) -> str:
+    """Generate the module. With `only`, record just what assertion number `only` needs."""
+    checked = [(index, item) for index, item in enumerate(agent.assertions, start=1)
+               if only is None or only == index]
+    counted = [tool for tool in agent.tools
+               if any(item.kind == "at-most" and tool in agent.resolve(item.selector) for _, item in checked)]
+    forbidden = [(item, clause) for _, item in checked if (clause := _forbidden_tla(item))]
+
     limits: dict[str, int] = {}
     for selector, limit, _ in agent.call_limits:
         for tool in agent.resolve(selector):
@@ -326,6 +342,21 @@ def generate_tla(agent: Agent, source_name: str) -> str:
     emit("")
     emit("Min(a, b) == IF a < b THEN a ELSE b")
     emit("")
+    emit("\\* ---- What is worth remembering ----------------------------------------------")
+    emit("\\* A complete history of every effect would be the obvious thing to keep, but")
+    emit("\\* the number of possible histories explodes. The assertions only ask two")
+    emit("\\* kinds of question, so the model keeps exactly what answers them:")
+    emit("\\*   - how often did these tools do their work?   (`at-most` assertions)")
+    emit("\\*   - did anything happen that an assertion forbids?  (`never`, `approved`)")
+    emit(f"Counted == {_set(counted)}")
+    emit("")
+    if forbidden:
+        emit("Forbidden(e) ==")
+        for item, clause in forbidden:
+            emit(f"    \\/ {clause:<52} \\* line {item.line}: {item.text}")
+    else:
+        emit("Forbidden(e) == FALSE")
+    emit("")
     emit("VARIABLES")
     emit('    phase,      \\* "think", "gate", "await", "exec", "done" or "stopped"')
     emit("    pending,    \\* the tool the model has proposed, or NoTool")
@@ -336,8 +367,9 @@ def generate_tla(agent: Agent, source_name: str) -> str:
     emit("    tainted,    \\* untrusted content has entered the context")
     emit("    private,    \\* private data has entered the context")
     emit("    calls,      \\* calls[t]: calls of t let through (counted only for limited tools)")
-    emit("    effects,    \\* effects[t]: times t did its work in the real world")
-    emit("    log         \\* one record per effect: what ran, in which context, approved?")
+    emit("    effects,    \\* effects[t]: times t did its work (kept for Counted tools)")
+    emit("    log         \\* the forbidden effects that have happened: what ran, in which")
+    emit("                \\* context, and whether a human had approved it")
     emit("")
     emit("vars == <<phase, pending, approved, attempt, applied, steps, tainted, private,")
     emit("          calls, effects, log>>")
@@ -450,12 +482,15 @@ def generate_tla(agent: Agent, source_name: str) -> str:
     emit("EffectHappens == ~(pending \\in IdempotentTools /\\ applied)")
     emit("")
     emit("DoWork ==")
-    emit("    /\\ applied' = TRUE")
-    emit("    /\\ IF EffectHappens")
-    emit("         THEN /\\ effects' = [effects EXCEPT ![pending] = Min(@ + 1, EffectCap)]")
-    emit("              /\\ log' = log \\cup {[tool |-> pending, tainted |-> tainted,")
-    emit("                                   private |-> private, approved |-> approved]}")
-    emit("         ELSE UNCHANGED <<effects, log>>")
+    emit("    LET entry == [tool |-> pending, tainted |-> tainted,")
+    emit("                  private |-> private, approved |-> approved]")
+    emit("    IN  /\\ applied' = TRUE")
+    emit("        /\\ IF EffectHappens")
+    emit("             THEN /\\ effects' = IF pending \\in Counted")
+    emit("                                 THEN [effects EXCEPT ![pending] = Min(@ + 1, EffectCap)]")
+    emit("                                 ELSE effects")
+    emit("                  /\\ log' = IF Forbidden(entry) THEN log \\cup {entry} ELSE log")
+    emit("             ELSE UNCHANGED <<effects, log>>")
     emit("")
     emit("\\* The call works and its result goes into the model's context.")
     emit("ToolSucceeds ==")
@@ -500,7 +535,7 @@ def generate_tla(agent: Agent, source_name: str) -> str:
     emit("")
     emit("-----------------------------------------------------------------------------")
     emit("\\* ---- Assertions -----------------------------------------------------------")
-    for index, item in enumerate(agent.assertions, start=1):
+    for index, item in checked:
         out.extend(_assertion_tla(index, item))
     emit("=============================================================================")
     return "\n".join(out) + "\n"
@@ -618,15 +653,17 @@ def explain(output: str, idempotent: set[str]) -> list[str]:
 
 
 def check(agent: Agent, source: Path, keep: Path | None) -> list[tuple[Assertion, bool, list[str]]]:
-    """Check each assertion on its own, so that every failure gets a trace."""
+    """Check each assertion on its own: every failure gets a trace, and each
+    run explores the smallest model that can answer its question."""
     results = []
     with tempfile.TemporaryDirectory(prefix="trellis-") as scratch:
-        workdir = keep or Path(scratch)
-        workdir.mkdir(parents=True, exist_ok=True)
-        spec = workdir / f"{agent.name}.tla"
-        spec.write_text(generate_tla(agent, source.name), encoding="utf-8")
         for index, item in enumerate(agent.assertions, start=1):
-            cfg = workdir / f"{agent.name}.assert{index}.cfg"
+            # A model per assertion, recording only what that assertion asks about.
+            workdir = (keep or Path(scratch)) / f"assert{index}"
+            workdir.mkdir(parents=True, exist_ok=True)
+            spec = workdir / f"{agent.name}.tla"
+            spec.write_text(generate_tla(agent, source.name, only=index), encoding="utf-8")
+            cfg = workdir / f"{agent.name}.cfg"
             cfg.write_text(generate_cfg(agent, only=index), encoding="utf-8")
             outcome, output = run_tlc(Model(spec=spec, cfg=cfg))
             if outcome == "pass":
@@ -634,7 +671,7 @@ def check(agent: Agent, source: Path, keep: Path | None) -> list[tuple[Assertion
             elif outcome in (f"invariant Assert{index}", "liveness"):
                 results.append((item, False, explain(output, set(agent.tools_with("idempotent")))))
             else:
-                raise ToolError(f"TLC failed unexpectedly on {cfg.name} ({outcome}):\n{output}")
+                raise ToolError(f"TLC failed unexpectedly on assertion {index} ({outcome}):\n{output}")
     return results
 
 

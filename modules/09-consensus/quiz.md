@@ -14,61 +14,61 @@
 
 ### Q2. A cluster has 7 servers. How many can be down while a leader can still be elected?
 - A. 2
-- B. 3
-- C. 4
+- B. 4
+- C. 3
 - D. 6
 
 <details><summary>Answer</summary>
 
-**B** - A majority of 7 is 4, so up to 3 servers may be unavailable.
+**C** - A majority of 7 is 4, so up to 3 servers may be unavailable.
 
 </details>
 
 ### Q3. What does OneLeaderPerTerm guarantee?
-- A. There is never more than one leader at any moment
+- A. No two different servers are leader in the same term
 - B. There is always exactly one leader
-- C. No two different servers are leader in the same term
+- C. There is never more than one leader at any moment
 - D. A leader is eventually elected
 
 <details><summary>Answer</summary>
 
-**C** - Leaders of different terms may coexist briefly; the older one is rejected because of its stale term. It is a safety property, so it does not promise that any leader exists.
+**A** - Leaders of different terms may coexist briefly; the older one is rejected because of its stale term. It is a safety property, so it does not promise that any leader exists.
 
 </details>
 
 ### Q4. A server grants a vote, crashes before writing the vote to disk, restarts, and votes for a different candidate in the same term. Which invariant of the protocol has been broken?
 - A. Terms only increase
-- B. Each server votes at most once per term
+- B. Messages are delivered in order
 - C. A leader must have a quorum
-- D. Messages are delivered in order
+- D. Each server votes at most once per term
 
 <details><summary>Answer</summary>
 
-**B** - With that rule gone, two candidates can both collect a majority in one term. The vote must be durable before the reply is sent.
+**D** - With that rule gone, two candidates can both collect a majority in one term. The vote must be durable before the reply is sent.
 
 </details>
 
 ### Q5. In a config file, what does `Quorums <- HalfQuorums` do?
 - A. Asserts the two definitions are equal
-- B. For this model, replaces the definition Quorums with HalfQuorums
-- C. Declares a new constant
+- B. Declares a new constant
+- C. For this model, replaces the definition Quorums with HalfQuorums
 - D. Runs the check twice
 
 <details><summary>Answer</summary>
 
-**B** - Config files can override definitions as well as assign constants, which lets you explore variants without editing the module.
+**C** - Config files can override definitions as well as assign constants, which lets you explore variants without editing the module.
 
 </details>
 
 ### Q6. In Paxos phase 2a, a leader has promises from a quorum, and two of them report earlier votes: (ballot 1, "x") and (ballot 3, "y"). What may it propose?
 - A. Any value it likes
 - B. "x", because it was voted for first
-- C. "y", the value of the highest-numbered reported vote
-- D. Nothing; the ballot must be abandoned
+- C. Nothing; the ballot must be abandoned
+- D. "y", the value of the highest-numbered reported vote
 
 <details><summary>Answer</summary>
 
-**C** - If any value was already chosen, it is the one carried by the highest earlier ballot visible in a quorum of promises. Proposing it preserves a possible earlier decision.
+**D** - If any value was already chosen, it is the one carried by the highest earlier ballot visible in a quorum of promises. Proposing it preserves a possible earlier decision.
 
 </details>
 
@@ -85,13 +85,13 @@
 </details>
 
 ### Q8. How does `Paxos.tla` connect to `Consensus.tla`?
-- A. It extends it and adds variables
-- B. It defines `chosen` from its messages and checks that its behaviours, seen through that definition, satisfy Consensus's spec
+- A. It defines `chosen` from its messages and checks that its behaviours, seen through that definition, satisfy Consensus's spec
+- B. It extends it and adds variables
 - C. It copies its invariants
 - D. They are unrelated
 
 <details><summary>Answer</summary>
 
-**B** - `chosen` is a refinement mapping: a function of Paxos's state that plays the role of Consensus's variable. `C!Spec` is then checked as a property.
+**A** - `chosen` is a refinement mapping: a function of Paxos's state that plays the role of Consensus's variable. `C!Spec` is then checked as a property.
 
 </details>

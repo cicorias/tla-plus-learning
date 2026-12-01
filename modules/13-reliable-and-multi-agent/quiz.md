@@ -1,62 +1,62 @@
 # Module 13 quiz — Reliable and multi-agent workflows
 
 ### Q1. An orchestrator calls a refund tool, then crashes before recording the step as done. On restart it resumes from its log. What happens without further safeguards?
-- A. The refund is rolled back
+- A. The step is run again and a second refund is issued
 - B. The step is skipped
-- C. The step is run again and a second refund is issued
+- C. The refund is rolled back
 - D. The workflow fails permanently
 
 <details><summary>Answer</summary>
 
-**C** - The log says "not done", so the step re-executes. The effect in the outside world already happened and cannot be undone by the orchestrator.
+**A** - The log says "not done", so the step re-executes. The effect in the outside world already happened and cannot be undone by the orchestrator.
 
 </details>
 
 ### Q2. Reversing the order - record the step as done, then call the tool - gives which failure mode?
 - A. Two refunds
-- B. A step recorded as done that never actually happened
+- B. A deadlock
 - C. No failure mode
-- D. A deadlock
+- D. A step recorded as done that never actually happened
 
 <details><summary>Answer</summary>
 
-**B** - A crash between the two leaves the log ahead of reality: at-most-once instead of at-least-once. Neither ordering is exactly-once.
+**D** - A crash between the two leaves the log ahead of reality: at-most-once instead of at-least-once. Neither ordering is exactly-once.
 
 </details>
 
 ### Q3. Where should an idempotency key for a workflow step come from?
 - A. A random UUID generated when the step runs
-- B. The current timestamp
-- C. Durable facts such as the workflow id and step number
+- B. Durable facts such as the workflow id and step number
+- C. The current timestamp
 - D. The model's output text
 
 <details><summary>Answer</summary>
 
-**C** - The key must be identical on every attempt at the same logical step. Anything generated afresh on each attempt, or derived from text the model may regenerate differently, defeats deduplication.
+**B** - The key must be identical on every attempt at the same logical step. Anything generated afresh on each attempt, or derived from text the model may regenerate differently, defeats deduplication.
 
 </details>
 
 ### Q4. Agents hand a task back and forth for ever. Every step is legal and no component is blocked. This is...
 - A. A deadlock
-- B. A livelock
-- C. A safety violation
+- B. A safety violation
+- C. A livelock
 - D. A refinement failure
 
 <details><summary>Answer</summary>
 
-**B** - Busy without progress. It violates only a liveness property, so invariants and the deadlock check both miss it.
+**C** - Busy without progress. It violates only a liveness property, so invariants and the deadlock check both miss it.
 
 </details>
 
 ### Q5. Why does a handoff budget make `EventuallyDone` hold under plain weak fairness?
 - A. Because the model becomes more likely to finish
-- B. Because once the budget is spent, completing is the only enabled step, and weak fairness forces an enabled step
+- B. It does not
 - C. Because TLC stops exploring
-- D. It does not
+- D. Because once the budget is spent, completing is the only enabled step, and weak fairness forces an enabled step
 
 <details><summary>Answer</summary>
 
-**B** - The harness removes the alternative. Liveness is engineered by making progress the only remaining move, not by trusting a choice.
+**D** - The harness removes the alternative. Liveness is engineered by making progress the only remaining move, not by trusting a choice.
 
 </details>
 
@@ -74,36 +74,36 @@
 
 ### Q7. Two agents each read a file, think, and write back their version. The second write discards the first agent's edit. Which earlier spec has the same structure?
 - A. TCommit
-- B. LostUpdate (module 05)
-- C. Paxos
+- B. Paxos
+- C. LostUpdate (module 05)
 - D. LiveLight
 
 <details><summary>Answer</summary>
 
-**B** - Read-modify-write on shared state with a gap between read and write. With model inference in the gap, the race window is very wide.
+**C** - Read-modify-write on shared state with a gap between read and write. With model inference in the gap, the race window is very wide.
 
 </details>
 
 ### Q8. In optimistic concurrency, why must "check the version" and "write" be one atomic action?
-- A. For performance
-- B. Otherwise another writer can slip in between, and the stale write goes through
+- A. Otherwise another writer can slip in between, and the stale write goes through
+- B. For performance
 - C. TLA+ requires it syntactically
 - D. They need not be
 
 <details><summary>Answer</summary>
 
-**B** - Separate check and write is check-then-act. Storage must provide a conditional write (compare-and-swap).
+**A** - Separate check and write is check-then-act. Storage must provide a conditional write (compare-and-swap).
 
 </details>
 
 ### Q9. Which fairness assumption is defensible for an agent system?
 - A. The model eventually picks the correct tool
-- B. A tool call eventually returns or the harness's timeout fires
-- C. Agents eventually stop handing off
+- B. Agents eventually stop handing off
+- C. A tool call eventually returns or the harness's timeout fires
 - D. The model eventually says it is finished
 
 <details><summary>Answer</summary>
 
-**B** - It concerns infrastructure, and the harness can enforce it with a timeout. The others are assumptions about what a model will choose.
+**C** - It concerns infrastructure, and the harness can enforce it with a timeout. The others are assumptions about what a model will choose.
 
 </details>

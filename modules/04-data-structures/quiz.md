@@ -2,13 +2,13 @@
 
 ### Q1. What is `[a \in {"x", "y"} |-> 0]`?
 - A. The set of all functions from {"x", "y"} to {0}
-- B. One function, mapping "x" to 0 and "y" to 0
+- B. A sequence of length 2
 - C. A record with fields a and 0
-- D. A sequence of length 2
+- D. One function, mapping "x" to 0 and "y" to 0
 
 <details><summary>Answer</summary>
 
-**B** - `|->` builds a single function. The set of functions is written with `->`: `[{"x", "y"} -> {0}]`.
+**D** - `|->` builds a single function. The set of functions is written with `->`: `[{"x", "y"} -> {0}]`.
 
 </details>
 
@@ -25,14 +25,14 @@
 </details>
 
 ### Q3. What is `Head(Tail(<<"a", "b", "c">>))`?
-- A. "a"
-- B. "b"
+- A. "b"
+- B. "a"
 - C. "c"
 - D. <<"b", "c">>
 
 <details><summary>Answer</summary>
 
-**B** - Tail drops the first element, giving <<"b", "c">>; Head of that is "b".
+**A** - Tail drops the first element, giving <<"b", "c">>; Head of that is "b".
 
 </details>
 
@@ -50,13 +50,13 @@
 
 ### Q5. Why does `MessageQueue` keep the variable `received`, which the queue itself never reads?
 - A. TLC requires at least three variables
-- B. It is a history variable: it records the past so that a property can refer to it
+- B. It is a mistake
 - C. To make the state space larger
-- D. It is a mistake
+- D. It is a history variable: it records the past so that a property can refer to it
 
 <details><summary>Answer</summary>
 
-**B** - "Messages arrive in order" is a statement about history. Recording history in an extra variable turns it into an ordinary invariant.
+**D** - "Messages arrive in order" is a statement about history. Recording history in an extra variable turns it into an ordinary invariant.
 
 </details>
 

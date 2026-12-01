@@ -26,6 +26,18 @@ EffectCap == 1          \* effect counters saturate here (keeps the model finite
 
 Min(a, b) == IF a < b THEN a ELSE b
 
+\* ---- What is worth remembering ----------------------------------------------
+\* A complete history of every effect would be the obvious thing to keep, but
+\* the number of possible histories explodes. The assertions only ask two
+\* kinds of question, so the model keeps exactly what answers them:
+\*   - how often did these tools do their work?   (`at-most` assertions)
+\*   - did anything happen that an assertion forbids?  (`never`, `approved`)
+Counted == {}
+
+Forbidden(e) ==
+    \/ e.tool \in ExternalTools /\ e.tainted                \* line 18: assert never @external when tainted
+    \/ e.tool \in ExternalTools /\ e.tainted /\ e.private   \* line 19: assert never @external when tainted and private
+
 VARIABLES
     phase,      \* "think", "gate", "await", "exec", "done" or "stopped"
     pending,    \* the tool the model has proposed, or NoTool
@@ -36,8 +48,9 @@ VARIABLES
     tainted,    \* untrusted content has entered the context
     private,    \* private data has entered the context
     calls,      \* calls[t]: calls of t let through (counted only for limited tools)
-    effects,    \* effects[t]: times t did its work in the real world
-    log         \* one record per effect: what ran, in which context, approved?
+    effects,    \* effects[t]: times t did its work (kept for Counted tools)
+    log         \* the forbidden effects that have happened: what ran, in which
+                \* context, and whether a human had approved it
 
 vars == <<phase, pending, approved, attempt, applied, steps, tainted, private,
           calls, effects, log>>
@@ -151,12 +164,15 @@ HumanDenies ==
 EffectHappens == ~(pending \in IdempotentTools /\ applied)
 
 DoWork ==
-    /\ applied' = TRUE
-    /\ IF EffectHappens
-         THEN /\ effects' = [effects EXCEPT ![pending] = Min(@ + 1, EffectCap)]
-              /\ log' = log \cup {[tool |-> pending, tainted |-> tainted,
-                                   private |-> private, approved |-> approved]}
-         ELSE UNCHANGED <<effects, log>>
+    LET entry == [tool |-> pending, tainted |-> tainted,
+                  private |-> private, approved |-> approved]
+    IN  /\ applied' = TRUE
+        /\ IF EffectHappens
+             THEN /\ effects' = IF pending \in Counted
+                                 THEN [effects EXCEPT ![pending] = Min(@ + 1, EffectCap)]
+                                 ELSE effects
+                  /\ log' = IF Forbidden(entry) THEN log \cup {entry} ELSE log
+             ELSE UNCHANGED <<effects, log>>
 
 \* The call works and its result goes into the model's context.
 ToolSucceeds ==

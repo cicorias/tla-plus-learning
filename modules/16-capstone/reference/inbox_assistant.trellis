@@ -1,0 +1,33 @@
+# Capstone reference, baseline: an inbox assistant.
+#
+# The awkward fact about this product: the inbox is BOTH private (it is the
+# user's mail) AND untrusted (anyone can send the user an email). One
+# read_inbox call sets both context flags. A "deny external when tainted"
+# rule would therefore make the assistant unable to send anything after
+# reading a single message - safe and useless.
+#
+# The design chosen here: every outbound action and every destructive
+# action goes past the user. What that does and does not prove is the
+# subject of reference/README.md.
+# EXPECT: pass
+
+agent InboxAssistant
+
+tool read_inbox      private untrusted
+tool search_web      untrusted
+tool draft_reply                               # writes a draft; sends nothing
+tool send_email      external idempotent       # provider dedups on Message-ID
+tool delete_email    destructive idempotent
+tool add_to_calendar idempotent
+
+limit steps 6
+limit retries 1
+limit calls send_email 2
+
+rule approve @external
+rule approve @destructive
+
+assert approved @external              # the user saw every email that left
+assert approved @destructive           # ...and every deletion
+assert at-most 2 send_email            # no mail storms
+assert terminates

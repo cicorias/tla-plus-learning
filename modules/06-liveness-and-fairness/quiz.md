@@ -1,26 +1,26 @@
 # Module 06 quiz — Liveness and fairness
 
 ### Q1. Which is a liveness property?
-- A. The balance is never negative
+- A. Every submitted job eventually completes
 - B. No two processes are in the critical section together
-- C. Every submitted job eventually completes
+- C. The balance is never negative
 - D. A message is delivered at most once
 
 <details><summary>Answer</summary>
 
-**C** - It can only be violated by an infinite behaviour in which the job never completes. The others are violated at a specific bad moment, which makes them safety properties.
+**A** - It can only be violated by an infinite behaviour in which the job never completes. The others are violated at a specific bad moment, which makes them safety properties.
 
 </details>
 
 ### Q2. `Spec == Init /\ [][Next]_vars` and the property `<>done`. TLC reports a violation ending in "Stuttering". Why?
 - A. The spec has a deadlock
-- B. Without fairness, a behaviour may stop taking Next steps for ever
+- B. TLC does not support `<>`
 - C. The property is written incorrectly
-- D. TLC does not support `<>`
+- D. Without fairness, a behaviour may stop taking Next steps for ever
 
 <details><summary>Answer</summary>
 
-**B** - `[][Next]_vars` permits stuttering for ever, and in such a behaviour `done` may never become true. Liveness needs a fairness assumption.
+**D** - `[][Next]_vars` permits stuttering for ever, and in such a behaviour `done` may never become true. Liveness needs a fairness assumption.
 
 </details>
 
@@ -49,26 +49,26 @@
 </details>
 
 ### Q5. What is the difference between `[]<>P` and `<>[]P`?
-- A. None
-- B. `[]<>P`: P keeps recurring. `<>[]P`: eventually P holds for ever
+- A. `[]<>P`: P keeps recurring. `<>[]P`: eventually P holds for ever
+- B. None
 - C. `[]<>P`: P holds for ever from some point. `<>[]P`: P keeps recurring
 - D. `[]<>P` is safety, `<>[]P` is liveness
 
 <details><summary>Answer</summary>
 
-**B** - "Always eventually" means infinitely often; "eventually always" means it becomes permanently true. A blinking light satisfies the first for "on" but not the second.
+**A** - "Always eventually" means infinitely often; "eventually always" means it becomes permanently true. A blinking light satisfies the first for "on" but not the second.
 
 </details>
 
 ### Q6. Why is a fairness condition called an assumption?
 - A. Because TLC assumes it without checking
-- B. Because it restricts attention to behaviours where the environment co-operates; the property is only proved for those
-- C. Because it is optional syntax
+- B. Because it is optional syntax
+- C. Because it restricts attention to behaviours where the environment co-operates; the property is only proved for those
 - D. Because it only applies to PlusCal
 
 <details><summary>Answer</summary>
 
-**B** - Fairness removes behaviours from consideration. If the real scheduler or network can behave in a way your fairness condition excludes, the liveness result does not apply to it.
+**C** - Fairness removes behaviours from consideration. If the real scheduler or network can behave in a way your fairness condition excludes, the liveness result does not apply to it.
 
 </details>
 
@@ -87,11 +87,11 @@
 ### Q8. Should the action "the network loses a message" be given a fairness condition?
 - A. Yes, weak fairness
 - B. Yes, strong fairness
-- C. No - fairness would oblige the fault to occur
-- D. Only in PlusCal
+- C. Only in PlusCal
+- D. No - fairness would oblige the fault to occur
 
 <details><summary>Answer</summary>
 
-**C** - Faults may happen; they are never required to. Fairness belongs on the actions the system or environment is expected to perform eventually.
+**D** - Faults may happen; they are never required to. Fairness belongs on the actions the system or environment is expected to perform eventually.
 
 </details>

@@ -182,7 +182,7 @@ def run_pcal(spec: Path) -> tuple[int, str]:
 def discover_models(root: Path = REPO_ROOT) -> list[Model]:
     """Every hand-written model in the course (a .cfg next to its module)."""
     models = []
-    for top in ("modules", "trellis", "capstone", "exams"):
+    for top in ("modules", "trellis"):
         for cfg in sorted((root / top).rglob("*.cfg")):
             spec = spec_for_cfg(cfg)
             if spec.is_file() and "generated" not in cfg.parts:      # Trellis output

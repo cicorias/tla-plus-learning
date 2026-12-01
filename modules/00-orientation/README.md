@@ -152,4 +152,4 @@ confidence — but not a proof.
 - TLA+ is maths for describing systems. TLC is the tool that checks it.
 - It pays off where there is concurrency, distribution or failure.
 
-**Next:** the [quiz](quiz.md), then [module 01](../01-states-and-behaviors/README.md).
+**Next:** [homework](homework.md), [quiz](quiz.md), then [module 01](../01-states-and-behaviors/README.md).

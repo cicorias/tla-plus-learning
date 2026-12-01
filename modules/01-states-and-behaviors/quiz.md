@@ -1,14 +1,14 @@
 # Module 01 quiz — States and behaviours
 
 ### Q1. In TLA+, what is a "state"?
-- A. A line of the specification
-- B. An assignment of a value to every variable
+- A. An assignment of a value to every variable
+- B. A line of the specification
 - C. A step taken by the system
 - D. The output of the model checker
 
 <details><summary>Answer</summary>
 
-**B** - A state gives each declared variable a value: a snapshot of the whole system.
+**A** - A state gives each declared variable a value: a snapshot of the whole system.
 
 </details>
 
@@ -26,13 +26,13 @@
 
 ### Q3. What is the difference between `=` and `==`?
 - A. None; they are interchangeable
-- B. `=` is equality; `==` introduces a definition
+- B. `==` is used only in config files
 - C. `=` is assignment; `==` is comparison
-- D. `==` is used only in config files
+- D. `=` is equality; `==` introduces a definition
 
 <details><summary>Answer</summary>
 
-**B** - `Init == light = "red"` defines Init to be the formula "light equals red". This is the opposite of most programming languages.
+**D** - `Init == light = "red"` defines Init to be the formula "light equals red". This is the opposite of most programming languages.
 
 </details>
 
@@ -49,14 +49,14 @@
 </details>
 
 ### Q5. TLC prints an error trace of 7 states. What do you know about it?
-- A. It is one of the longest possible paths to the error
-- B. It is a behaviour allowed by the spec, and no shorter path reaches a violation
+- A. It is a behaviour allowed by the spec, and no shorter path reaches a violation
+- B. It is one of the longest possible paths to the error
 - C. It may contain steps the spec does not allow
 - D. It always ends in the initial state
 
 <details><summary>Answer</summary>
 
-**B** - Every step in a trace satisfies Next, and breadth-first search finds a shortest route to an invariant violation.
+**A** - Every step in a trace satisfies Next, and breadth-first search finds a shortest route to an invariant violation.
 
 </details>
 

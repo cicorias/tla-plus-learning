@@ -1,0 +1,25 @@
+# Module 14 homework 1: a coding agent.
+# EXPECT: pass
+
+agent CodingAgent
+
+tool read_repo      private                 # proprietary source code
+tool web_search     untrusted               # search results, docs, issue threads
+tool run_tests                              # runs in a sandbox, no network
+tool run_shell      destructive             # arbitrary commands on the dev box
+tool git_push       external destructive idempotent    # leaves the machine
+
+limit steps 6
+limit retries 1
+limit calls git_push 1
+
+# Anything irreversible needs a person...
+rule approve @destructive
+# ...and once untrusted text is in the context, nothing leaves at all.
+rule deny @external when tainted
+
+assert approved @destructive
+assert never    @external when tainted
+assert never    @external when tainted and private
+assert at-most 1 git_push
+assert terminates

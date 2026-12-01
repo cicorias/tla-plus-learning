@@ -2,25 +2,25 @@
 
 ### Q1. A spec models the network as `msgs`, a set to which messages are added and from which they are never removed. Which faults does this model include?
 - A. None; delivery is perfect
-- B. Loss only
-- C. Loss, duplication and reordering
+- B. Loss, duplication and reordering
+- C. Loss only
 - D. Duplication only
 
 <details><summary>Answer</summary>
 
-**C** - A message may never be received (loss), may be received repeatedly because it stays in the set (duplication), and any message may be received at any time (reordering).
+**B** - A message may never be received (loss), may be received repeatedly because it stays in the set (duplication), and any message may be received at any time (reordering).
 
 </details>
 
 ### Q2. How is a timeout usually modelled in TLA+?
-- A. With a clock variable that counts milliseconds
-- B. As an action that may occur at any time while the process is waiting
+- A. As an action that may occur at any time while the process is waiting
+- B. With a clock variable that counts milliseconds
 - C. It cannot be modelled
 - D. With strong fairness
 
 <details><summary>Answer</summary>
 
-**B** - Leaving time out makes the spec valid for every timeout value and every delay, including a timeout that fires just before the reply arrives.
+**A** - Leaving time out makes the spec valid for every timeout value and every delay, including a timeout that fires just before the reply arrives.
 
 </details>
 
@@ -37,38 +37,38 @@
 </details>
 
 ### Q4. Which operation is idempotent?
-- A. Append "x" to a log
+- A. Set the status of order 17 to "shipped"
 - B. Increment a counter
-- C. Set the status of order 17 to "shipped"
+- C. Append "x" to a log
 - D. Send an email
 
 <details><summary>Answer</summary>
 
-**C** - Applying it twice leaves the same state as applying it once. The others accumulate an effect per application.
+**A** - Applying it twice leaves the same state as applying it once. The others accumulate an effect per application.
 
 </details>
 
 ### Q5. A system retries requests until acknowledged, and the receiver deduplicates by request id. What does it provide?
 - A. At-most-once delivery
-- B. Exactly-once delivery
-- C. At-least-once delivery with exactly-once effect
+- B. At-least-once delivery with exactly-once effect
+- C. Exactly-once delivery
 - D. No guarantee
 
 <details><summary>Answer</summary>
 
-**C** - Messages may arrive several times (at-least-once); deduplication ensures the effect happens once. The network itself never delivers "exactly once".
+**B** - Messages may arrive several times (at-least-once); deduplication ensures the effect happens once. The network itself never delivers "exactly once".
 
 </details>
 
 ### Q6. Should the action `LoseMessage` have a fairness condition?
 - A. Yes - otherwise messages are never lost
-- B. No - a fault may occur but must never be required to occur
-- C. Yes - strong fairness, so that loss is realistic
+- B. Yes - strong fairness, so that loss is realistic
+- C. No - a fault may occur but must never be required to occur
 - D. It makes no difference
 
 <details><summary>Answer</summary>
 
-**B** - Without fairness the action is still allowed, so every behaviour with loss is explored. Fairness would exclude the behaviours in which the network happens to work.
+**C** - Without fairness the action is still allowed, so every behaviour with loss is explored. Fairness would exclude the behaviours in which the network happens to work.
 
 </details>
 
@@ -86,12 +86,12 @@
 
 ### Q8. Why check an invariant like `NeverConfirmed` that you expect to FAIL?
 - A. To slow TLC down
-- B. As a witness that the interesting state is reachable, so that passing safety checks are not hollow
+- B. To test the network model
 - C. Because TLC requires at least one failing invariant
-- D. To test the network model
+- D. As a witness that the interesting state is reachable, so that passing safety checks are not hollow
 
 <details><summary>Answer</summary>
 
-**B** - If confirmation were unreachable, safety properties about confirmed payments would hold vacuously. A violated "never" invariant demonstrates reachability.
+**D** - If confirmation were unreachable, safety properties about confirmed payments would hold vacuously. A violated "never" invariant demonstrates reachability.
 
 </details>
