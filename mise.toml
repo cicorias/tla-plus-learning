@@ -1,0 +1,39 @@
+# Toolchain and tasks for the course. Install everything with `mise install`.
+# Tasks are thin wrappers: the logic lives in scripts/ (run with uv).
+
+[tools]
+java = "temurin-21"
+uv = "latest"
+
+# The TLA+ tools (TLC model checker, SANY parser, PlusCal translator).
+[tools."http:tla2tools"]
+version = "1.7.4"
+url = "https://github.com/tlaplus/tlaplus/releases/download/v{{version}}/tla2tools.jar"
+checksum = "sha256:936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+
+[tasks.doctor]
+description = "Check that Java, uv and the TLA+ tools are installed and working"
+run = 'uv run "{{config_root}}/scripts/doctor.py"'
+
+[tasks.tlc]
+description = "Model-check one spec: mise run tlc <Module.tla | Module.variant.cfg>"
+dir = "{{cwd}}"
+run = 'uv run "{{config_root}}/scripts/tlc.py"'
+
+[tasks.pcal]
+description = "Translate PlusCal to TLA+ in place: mise run pcal <Module.tla>"
+dir = "{{cwd}}"
+run = 'uv run "{{config_root}}/scripts/pcal.py"'
+
+[tasks.check]
+description = "Verify every spec, quiz and Trellis example in the course"
+run = 'uv run "{{config_root}}/scripts/check_all.py"'
+
+[tasks.quiz]
+description = "Take a quiz in the terminal: mise run quiz <module number | final>"
+run = 'uv run "{{config_root}}/scripts/quiz.py"'
+
+[tasks.trellis]
+description = "Trellis DSL: mise run trellis <check | compile> <file.trellis>"
+dir = "{{cwd}}"
+run = 'uv run "{{config_root}}/trellis/trellis.py"'
