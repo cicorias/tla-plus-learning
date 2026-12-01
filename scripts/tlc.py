@@ -6,7 +6,7 @@
 
     mise run tlc modules/01-states-and-behaviors/TrafficLight.tla
     mise run tlc modules/03-actions-and-invariants/DieHard.solve.cfg
-    mise run tlc Foo.tla -- -simulate num=100     (extra arguments go to TLC)
+    mise run tlc Foo.tla -- -simulate num=100     (arguments after -- go to TLC)
 
 A model is a module (Foo.tla) plus a config file. By default Foo.tla is
 checked with Foo.cfg; pass a .cfg file (Foo.variant.cfg) to pick another one.
@@ -25,12 +25,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("target", type=Path, help="a .tla module or a .cfg file")
     parser.add_argument("--config", help="config file to use instead of <Module>.cfg")
-    parser.add_argument("tlc_args", nargs="*", help="extra arguments passed to TLC (after --)")
-    args = parser.parse_args()
+    # Anything this script does not recognise is handed to TLC unchanged.
+    args, tlc_args = parser.parse_known_args()
+    tlc_args = [arg for arg in tlc_args if arg != "--"]
 
     try:
         model = resolve_model(args.target, args.config)
-        outcome, output = run_tlc(model, args.tlc_args)
+        outcome, output = run_tlc(model, tlc_args)
     except ToolError as err:
         print(f"error: {err}", file=sys.stderr)
         return 2

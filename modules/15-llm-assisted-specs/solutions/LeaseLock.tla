@@ -9,7 +9,7 @@
 (*      past its lease without noticing.                                   *)
 (*   3. The vacuous invariant is gone. `holder` is never "expired", so     *)
 (*      NoWriteAfterExpiry could not fail.                                 *)
-(* With an honest model TLC finds the bug in the DESIGN in four steps.     *)
+(* With an honest model TLC finds the bug in the DESIGN in three steps.    *)
 (***************************************************************************)
 
 CONSTANT Clients

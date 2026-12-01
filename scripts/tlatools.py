@@ -148,6 +148,9 @@ def classify(output: str) -> str:
         match = pattern.search(output)
         if match:
             return template.format(*match.groups())
+    # Simulation mode (-simulate) has no "completed" message: no news is good news.
+    if "Running Random Simulation" in output and "Error:" not in output and "Finished in" in output:
+        return "pass"
     return "error"
 
 
