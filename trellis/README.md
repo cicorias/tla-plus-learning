@@ -14,6 +14,13 @@ mise run trellis check   trellis/examples/refund_bot.trellis
 mise run trellis compile trellis/examples/refund_bot.trellis
 ```
 
+> **License.** Trellis is source-available, not open source. Copyright ©
+> 2026 Shawn Cicoria; all rights reserved. It may be used for personal
+> study and noncommercial research under the
+> [Trellis Source-Available Research License](../LICENSE). Commercial use,
+> redistribution and derived languages or tools require prior written
+> permission. No patent or trademark license is granted.
+
 ## A complete example
 
 ```

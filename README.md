@@ -24,6 +24,10 @@ passes, exactly as the lesson says.
 | **[Trellis](trellis/README.md)** | A small language built for this course: describe an LLM agent's guardrails in ten lines, get TLA+ and a model-checked verdict |
 | **A capstone project** | Specify and verify an LLM agent of your own |
 
+> **License:** source-available for study and noncommercial research only.
+> Commercial use needs written permission; patent and trademark rights are
+> reserved. See [License](#license).
+
 ## Setup (5 minutes)
 
 The course uses [mise](https://mise.jdx.dev) to install every tool (Java, the
@@ -147,6 +151,28 @@ things about the **system around the model** — the loop, the permissions, the
 approvals, the retries — under the assumption that the model itself may do
 *anything*. That turns out to be both tractable and exactly where the
 expensive failures happen. Module 11 makes the case in full.
+
+## License
+
+**Source-available, not open source.** Copyright © 2026 Shawn Cicoria. All
+rights reserved.
+
+This repository — the course and, in particular, **Trellis** — is published
+under the [Trellis Source-Available Research License 1.0](LICENSE). In
+short, and the license text governs:
+
+- You may read it, run it and modify it privately for personal study,
+  noncommercial teaching and research, and short evaluation.
+- **Commercial use requires prior written permission.** So do
+  redistribution and building a derived language or tool on Trellis.
+- **No patent license and no trademark license are granted.** Trellis is
+  the subject of ongoing research; rights in its design and in the name are
+  reserved.
+
+A few specifications adapted from published TLA+ examples are under the MIT
+License instead; see [NOTICE](NOTICE). To ask about commercial use or any
+other permission, contact the rights holder through
+<https://github.com/cicorias>.
 
 ## Further reading
 

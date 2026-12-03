@@ -2,6 +2,15 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
+#
+# Copyright (c) 2026 Shawn Cicoria. All rights reserved.
+#
+# Trellis is source-available, not open source. This file is licensed under
+# the Trellis Source-Available Research License, Version 1.0 (see LICENSE in
+# the repository root): personal study and noncommercial research only.
+# Commercial use, redistribution, and languages or tools derived from Trellis
+# require the prior written permission of the copyright holder. No patent or
+# trademark license is granted.
 """Trellis: a tiny language for stating what an LLM agent's harness must
 guarantee. It compiles to TLA+ and is checked with TLC.
 
