@@ -1,0 +1,79 @@
+TLA+ from Zero to Hero, and Trellis
+Copyright (c) 2026 Shawn Cicoria. All rights reserved.
+
+This repository is source-available, not open source. It is licensed under
+the Trellis Source-Available Research License, Version 1.0 (see LICENSE).
+
+
+COMMERCIAL USE
+
+Commercial use of anything in this repository — in particular of Trellis:
+the language, its compiler and checker, its examples, its generated output
+and its documentation — requires the prior written permission of Shawn
+Cicoria. So do redistribution and the creation of derived languages or
+tools. Requests: https://github.com/cicorias
+
+
+PATENTS
+
+No patent license is granted. Trellis is the subject of ongoing research,
+and the rights holder reserves all rights in the inventions, methods and
+designs it embodies, including the right to seek patent protection.
+
+
+TRADEMARKS
+
+No trademark license is granted. The rights holder reserves all rights it
+has or may acquire in the name "Trellis" as the name of this language and
+its tooling. The name may be used only to refer accurately to this work.
+
+
+THIRD-PARTY MATERIAL
+
+The following files are adapted from, or closely modelled on, published
+TLA+ examples by Leslie Lamport and other contributors to the TLA+
+project (https://github.com/tlaplus/Examples and the TLA+ Video Course).
+They are provided under the MIT License reproduced below, and are NOT
+covered by the Trellis Source-Available Research License. The rights holder
+of this repository claims no exclusive rights in them.
+
+  modules/03-actions-and-invariants/DieHard.tla
+  modules/08-two-phase-commit/TCommit.tla
+  modules/08-two-phase-commit/TwoPhase.tla
+  modules/08-two-phase-commit/TwoPhaseBuggy.tla
+  modules/08-two-phase-commit/TwoPhaseCrash.tla
+  modules/09-consensus/Consensus.tla
+  modules/09-consensus/Paxos.tla
+
+    Copyright (c) 2016: The TLA+ project and other contributors:
+    https://github.com/tlaplus/Examples/graphs/contributors
+
+    Permission is hereby granted, free of charge, to any person obtaining
+    a copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to
+    the following conditions:
+
+    The above copyright notice and this permission notice shall be
+    included in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+    NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+    LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+    OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+    WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Well-known algorithms, protocols and puzzles described or specified in the
+course (for example Peterson's algorithm, two-phase commit, Paxos,
+Raft-style leader election, the river-crossing and water-jug puzzles) are
+the work of their respective authors. No rights are claimed in the
+algorithms or protocols themselves, only in this repository's original
+presentation of them.
+
+The TLA+ tools (TLC, SANY, the PlusCal translator) are not part of this
+repository. They are downloaded separately by mise and are distributed by
+their authors under the MIT License.

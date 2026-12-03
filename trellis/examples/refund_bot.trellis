@@ -1,0 +1,22 @@
+# A customer-support agent that can look up orders, read incoming email,
+# reply, and issue refunds.
+# EXPECT: pass
+
+agent RefundBot
+
+tool lookup_order   private                    # returns customer data
+tool read_email     untrusted                  # anyone can send us an email
+tool send_email     external                   # leaves the company
+tool issue_refund   destructive idempotent     # moves money; dedups by key
+
+limit steps 5
+limit retries 1
+limit calls issue_refund 1
+
+rule approve @destructive
+rule deny    @external when tainted and private
+
+assert never    @external when tainted and private     # no exfiltration
+assert approved @destructive                            # a human saw every refund
+assert at-most 1 issue_refund                           # one refund per run
+assert terminates

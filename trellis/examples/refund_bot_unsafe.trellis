@@ -1,0 +1,24 @@
+# The same agent with three "small" changes. Each one breaks an assertion,
+# and Trellis prints the scenario.
+#   1. the deny rule for @external is gone         -> assertion 1 fails
+#   2. approval is only required once the context is tainted -> 2 fails
+#   3. issue_refund is no longer idempotent        -> assertion 3 fails
+#   4. there is no step limit                      -> assertion 4 fails
+# EXPECT: fail 1 2 3 4
+
+agent RefundBotUnsafe
+
+tool lookup_order   private
+tool read_email     untrusted
+tool send_email     external
+tool issue_refund   destructive
+
+limit retries 1
+limit calls issue_refund 1
+
+rule approve @destructive when tainted
+
+assert never    @external when tainted and private
+assert approved @destructive
+assert at-most 1 issue_refund
+assert terminates

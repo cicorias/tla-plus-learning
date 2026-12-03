@@ -1,0 +1,20 @@
+# A research assistant: it browses the web and reads the user's notes, and it
+# can post to a public pastebin. All three legs of the "lethal trifecta".
+# The policy here is the blunt one: once the context is tainted, nothing
+# leaves - whether or not private data has been read yet.
+# EXPECT: pass
+
+agent ResearchBot
+
+tool web_search     untrusted
+tool fetch_page     untrusted
+tool read_notes     private
+tool post_paste     external
+
+limit steps 4
+
+rule deny @external when tainted
+
+assert never @external when tainted
+assert never @external when tainted and private
+assert terminates

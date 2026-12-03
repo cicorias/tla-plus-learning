@@ -1,0 +1,16 @@
+# TLC working files
+states/
+*.old
+*_TTrace_*.tla
+*_TTrace_*.bin
+*.dump
+*.dot
+
+# Python
+__pycache__/
+.venv/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/

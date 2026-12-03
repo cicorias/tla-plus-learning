@@ -1,0 +1,199 @@
+TRELLIS SOURCE-AVAILABLE RESEARCH LICENSE
+Version 1.0 — December 2026
+
+Copyright (c) 2026 Shawn Cicoria. All rights reserved.
+
+This is NOT an open-source license. The source is published so that it can
+be read, studied and evaluated. Commercial use, redistribution and the
+creation of derived languages or tools require the Licensor's prior written
+permission. No patent or trademark rights are granted.
+
+By downloading, running, copying or modifying the Work, you accept these
+terms. If you do not accept them, you have no permission to do any of those
+things.
+
+
+1. DEFINITIONS
+
+"Licensor" means Shawn Cicoria.
+
+"Work" means the contents of this repository, in source or any other form,
+including (a) Trellis and (b) the Course Materials, but excluding the
+Third-Party Material identified in the NOTICE file.
+
+"Trellis" means the Trellis language as expressed in the Work — its
+statements, grammar and documented meaning — together with the compiler and
+checker in the "trellis" directory, the programs written in Trellis found
+anywhere in the Work, the files the compiler generates, and the
+documentation describing any of these.
+
+"Course Materials" means the lessons, specifications, exercises, solutions,
+quizzes, exam, glossary, scripts and other files in the Work that are not
+part of Trellis.
+
+"You" means the individual or legal entity exercising rights under this
+license. If you act for an organisation, "You" includes that organisation
+and everyone who controls it, is controlled by it, or is under common
+control with it.
+
+"Permitted Purposes" means:
+  (a) personal study and self-education;
+  (b) teaching or research at an educational or other non-profit
+      institution, where no fee is charged specifically for access to the
+      Work and no result is commercialised;
+  (c) other research or experimentation that has no commercial purpose
+      and is not carried out for, or paid for by, a commercial entity; and
+  (d) evaluation by any person or organisation, for no more than thirty
+      (30) days, solely to decide whether to request a commercial license
+      from the Licensor.
+
+"Commercial Use" means any use that is intended for, or directed towards,
+commercial advantage or monetary compensation. It includes, without
+limitation: using the Work, or anything derived from it, in developing,
+operating, testing, securing or supporting a product or service that is
+sold, licensed or offered to others; using it in the internal operations of
+a for-profit organisation beyond the evaluation described in (d) above; and
+providing consulting, training, hosting or support that uses or is based on
+the Work in exchange for payment or other consideration.
+
+
+2. LIMITED LICENSE
+
+Subject to your continuing compliance with these terms, the Licensor grants
+You a personal, worldwide, royalty-free, non-exclusive, non-transferable,
+non-sublicensable license, under the Licensor's copyrights in the Work
+only, to do the following solely for Permitted Purposes:
+
+  (a) view, download and make a reasonable number of copies of the Work
+      for your own use;
+  (b) run the Work; and
+  (c) modify the Work privately, for your own use, without making the
+      modified version available to anyone else.
+
+Nothing in this license restricts what GitHub's Terms of Service allow
+every user of GitHub to do with a public repository hosted there, namely to
+view it and to fork it on GitHub. A fork, and every copy made from it,
+remains subject to this license.
+
+
+3. RESTRICTIONS
+
+Unless You have the Licensor's prior written permission, You may not:
+
+  (a) make any Commercial Use of the Work or of anything derived from it;
+
+  (b) distribute, publish, sublicense, sell, rent, lend, host or otherwise
+      make the Work, any part of it, or any modified version of it
+      available to any third party, except as the last paragraph of
+      section 2 allows;
+
+  (c) create, publish or distribute any language, compiler, checker, tool,
+      library, product or service that is derived from or substantially
+      based on Trellis, including a translation of it into another
+      programming language or a reimplementation made using the source
+      code, generated output or documentation of Trellis;
+
+  (d) remove, obscure or alter any copyright, patent, trademark, license
+      or attribution notice in the Work; or
+
+  (e) use the Work in any way these terms do not expressly permit.
+
+
+4. NO PATENT LICENSE
+
+This license grants rights under copyright only. It does not grant, by
+implication, estoppel, exhaustion or otherwise, any license or other right
+under any patent or patent application that the Licensor owns or controls
+now or in the future. The Licensor expressly reserves all rights in the
+inventions, methods and designs embodied in or disclosed by the Work,
+including Trellis, and may seek patent protection for them.
+
+
+5. NO TRADEMARK LICENSE
+
+This license grants no right to use the name "Trellis" as the name of this
+language and its tooling, or any other name, logo or mark of the Licensor,
+except to refer accurately to the Work as the Licensor's work. You may not
+use those names or marks in the name of, or to market, endorse or promote,
+any product, service, project or fork. The Licensor reserves all rights it
+has, or may acquire, in them.
+
+
+6. GENERATED OUTPUT
+
+Files produced by the Trellis compiler contain portions of the Work. You
+may use them only for Permitted Purposes and subject to these terms. The
+Licensor claims no ownership of Trellis programs that You write yourself,
+but their use with the Work remains subject to these terms.
+
+
+7. OWNERSHIP AND FEEDBACK
+
+The Work is licensed, not sold. The Licensor retains all right, title and
+interest in the Work. All rights not expressly granted in this license are
+reserved.
+
+If You send the Licensor suggestions, corrections, bug reports, pull
+requests or other feedback about the Work, You grant the Licensor a
+perpetual, irrevocable, worldwide, royalty-free, sublicensable right to
+use, modify and incorporate that feedback in any way and for any purpose,
+without obligation to You, and You confirm that You have the right to make
+that grant.
+
+
+8. PERMISSION FOR OTHER USES
+
+Any use not permitted above — in particular any Commercial Use, any
+redistribution, and any derived language or tool — requires a separate
+written license or written permission from the Licensor, given expressly by
+the Licensor and naming the permitted use. Permission is never implied by
+silence, by delay in enforcement, by publication of the Work, or by
+statements of anyone other than the Licensor.
+
+Requests may be made through the Licensor's GitHub profile:
+https://github.com/cicorias
+
+
+9. TERMINATION
+
+This license ends automatically, without notice, if You breach any of its
+terms. When it ends You must stop using the Work and destroy every copy
+and modified version in your possession or control. Sections 3 to 8 and 10
+to 12 continue to apply after termination.
+
+The Licensor may publish the Work, or later versions of it, under
+different terms at any time. Doing so does not enlarge the rights granted
+by this version.
+
+
+10. NO WARRANTY
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND NON-INFRINGEMENT. THE WORK
+INCLUDES EDUCATIONAL MATERIAL AND RESEARCH SOFTWARE. A RESULT REPORTED BY
+THE WORK, INCLUDING A RESULT THAT A SPECIFICATION OR AN AGENT POLICY
+"PASSES", IS NOT A GUARANTEE THAT ANY SYSTEM IS CORRECT, SAFE OR SECURE.
+
+
+11. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LICENSOR SHALL NOT BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, CONSEQUENTIAL OR OTHERWISE, AND WHETHER IN CONTRACT,
+TORT OR ANY OTHER LEGAL THEORY, ARISING FROM OR IN CONNECTION WITH THE WORK
+OR ITS USE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+
+12. GENERAL
+
+If any provision of this license is held unenforceable, it shall be
+enforced to the greatest extent permitted and the remaining provisions
+shall stay in effect. A failure by the Licensor to enforce a provision is
+not a waiver of it. This license is the complete statement of the rights
+granted in the Work by the Licensor, unless You hold a separate written
+agreement signed by the Licensor.
+
+Third-Party Material identified in the NOTICE file is made available under
+its own license terms, which are reproduced there, and not under this
+license.
