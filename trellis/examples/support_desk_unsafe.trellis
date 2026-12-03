@@ -1,0 +1,42 @@
+# The same support desk with three "small" changes. Each one is safe for any
+# agent on its own; each breaks a whole-system guarantee once agents call
+# each other, and Trellis prints the scenario.
+#   1. the Researcher has no rule for share_link: it was "only ever given
+#      search terms", but its brief can carry the customer's data   -> 1 fails
+#   2. the orchestrator may start the refund job more than once; the
+#      Refunder's own limit of one refund is per job                -> 2 fails
+#   3. the orchestrator does not wait for the refund job to report  -> 4 fails
+# EXPECT: fail 1 2 4
+
+system SupportDeskUnsafe
+
+assert never    @external when tainted and private
+assert at-most 1 issue_refund
+assert terminates
+assert no-orphans
+
+agent Orchestrator
+tool read_email     untrusted
+tool lookup_order   private
+tool send_email     external
+delegate Researcher sync
+delegate Refunder   async
+limit steps 6
+rule deny    @external when tainted and private
+rule approve Refunder
+assert approved Refunder
+
+agent Researcher
+tool web_search     untrusted
+tool fetch_page     untrusted
+tool share_link     external
+limit steps 3
+
+agent Refunder
+tool lookup_order
+tool issue_refund   destructive idempotent
+limit steps 3
+limit retries 1
+limit calls issue_refund 1
+rule approve @destructive
+assert approved @destructive

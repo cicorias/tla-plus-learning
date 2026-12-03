@@ -37,3 +37,7 @@ run = 'uv run "{{config_root}}/scripts/quiz.py"'
 description = "Trellis DSL: mise run trellis <check | compile> <file.trellis>"
 dir = "{{cwd}}"
 run = 'uv run "{{config_root}}/trellis/trellis.py"'
+
+[tasks.trellis-test]
+description = "Trellis parser tests, and single-agent verdicts under the multi-agent semantics"
+run = 'uv run python -m unittest discover "{{config_root}}/trellis/tests"'

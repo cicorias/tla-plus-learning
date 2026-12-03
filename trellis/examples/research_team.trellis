@@ -1,0 +1,41 @@
+# Three levels of agents. A lead agent answers a question about the user's
+# own notes. It asks a planner (sync), which sends two scouts out to browse
+# in parallel (async) and waits for both; then it hands the draft to a
+# writer (sync) that can publish. Untrusted web content travels up from the
+# scouts, through the planner, to the lead, and down again to the writer.
+# Only the writer's own rule stands between that and a leak.
+# EXPECT: pass
+
+system ResearchTeam
+
+assert never @external when tainted and private
+assert terminates
+assert no-orphans
+
+agent Lead
+tool read_notes     private
+delegate Planner    sync
+delegate Writer     sync
+limit steps 4
+
+agent Planner
+delegate ScoutA     async
+delegate ScoutB     async
+limit steps 4
+rule join ScoutA
+rule join ScoutB
+
+agent ScoutA
+tool web_search     untrusted
+limit steps 2
+
+agent ScoutB
+tool fetch_page     untrusted
+limit steps 2
+
+agent Writer
+tool format_doc
+tool publish        external
+limit steps 2
+rule deny @external when tainted and private
+assert never publish when tainted and private           # scoped: the writer's own calls

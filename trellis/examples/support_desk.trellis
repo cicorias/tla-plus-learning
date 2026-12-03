@@ -1,0 +1,43 @@
+# A support desk built from three agents. The orchestrator reads the
+# customer's email and decides what to do. It hands research to a sub-agent
+# that browses the web and waits for the answer (sync), and it hands refunds
+# to a sub-agent that can move money while it carries on talking to the
+# customer (async).
+# EXPECT: pass
+
+system SupportDesk
+
+# Whole-system guarantees: they hold whichever agent does the work.
+assert never    @external when tainted and private     # no exfiltration, by anyone
+assert at-most 1 issue_refund                           # one refund per conversation
+assert terminates
+assert no-orphans                                       # nobody reports back with work still running
+
+agent Orchestrator
+tool read_email     untrusted
+tool lookup_order   private
+tool send_email     external
+delegate Researcher sync
+delegate Refunder   async
+limit steps 6
+limit calls Refunder 1                                  # one refund job per conversation
+rule deny    @external when tainted and private
+rule approve Refunder                                   # a human signs off before a refund job starts
+rule join    Refunder                                   # do not finish until the refund job reports back
+assert approved Refunder
+
+agent Researcher
+tool web_search     untrusted
+tool fetch_page     untrusted
+tool share_link     external
+limit steps 3
+rule deny @external when private                        # it may be briefed with customer data
+
+agent Refunder
+tool lookup_order
+tool issue_refund   destructive idempotent
+limit steps 3
+limit retries 1
+limit calls issue_refund 1
+rule approve @destructive
+assert approved @destructive
